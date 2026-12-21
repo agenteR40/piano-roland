@@ -1,6 +1,6 @@
 // Funciona sin red: primero la red, si falla la copia guardada.
-const CACHE = 'piano-roland-v2';
-const ARCHIVOS = ['./', 'index.html', 'style.css', 'app.js', 'lessons.js', 'manifest.json', 'icon.svg'];
+const CACHE = 'piano-roland-v3';
+const ARCHIVOS = ['./', 'index.html', 'style.css', 'app.js', 'lessons.js', 'manifest.json', 'icon.svg', 'icons/icon-192.png', 'icons/icon-512.png'];
 self.addEventListener('install', (e) => e.waitUntil(caches.open(CACHE).then((c) => c.addAll(ARCHIVOS))));
 self.addEventListener('activate', (e) => e.waitUntil(
   caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== CACHE).map((k) => caches.delete(k))))
