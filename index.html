@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#14161c">
+  <title>Piano Roland — Aprende</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>🎹 Aprende piano</h1>
+    <div id="estado-midi" class="estado desconectado">Piano no conectado</div>
+  </header>
+
+  <main>
+    <section class="tarjeta">
+      <div class="fila"><span class="etq">¿Quién toca?</span><div id="perfiles" class="fila"></div></div>
+      <details id="form-perfil">
+        <summary>+ Añadir a alguien de la familia</summary>
+        <div class="fila" style="margin-top:8px">
+          <input id="nuevo-nombre" maxlength="20" placeholder="Nombre" autocomplete="off">
+          <button id="btn-anadir" class="primario">Añadir</button>
+        </div>
+      </details>
+    </section>
+
+    <section id="conexion" class="tarjeta">
+      <p id="msg-conexion">Conecta tu Roland RP701 por Bluetooth y pulsa el botón.</p>
+      <button id="btn-conectar" class="primario">Conectar piano</button>
+      <details>
+        <summary>¿Cómo conecto el Bluetooth?</summary>
+        <ol id="ayuda-bt"></ol>
+      </details>
+    </section>
+
+    <section id="panel-leccion" class="tarjeta">
+      <div class="fila">
+        <select id="sel-leccion" aria-label="Lección"></select>
+        <button id="btn-escuchar" title="Escuchar la melodía">▶ Escuchar</button>
+        <button id="btn-reiniciar" title="Empezar de nuevo">↺</button>
+      </div>
+      <p id="explicacion"></p>
+      <div id="secuencia" aria-live="polite"></div>
+      <div id="objetivo">
+        <span class="etq">Toca:</span>
+        <span id="nota-objetivo">—</span>
+        <span id="dedo-objetivo"></span>
+      </div>
+      <div id="marcador">Aciertos 0 · Fallos 0</div>
+      <div id="resultado" hidden></div>
+    </section>
+
+    <section id="teclado-wrap">
+      <div id="teclado" role="group" aria-label="Teclado"></div>
+    </section>
+
+    <section class="tarjeta fila pie">
+      <div id="racha">🔥 Racha: 0 días</div>
+      <label><input type="checkbox" id="chk-ingles"> Nombres C-D-E</label>
+    </section>
+  </main>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
