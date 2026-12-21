@@ -298,6 +298,19 @@ function pintarRacha() {
   $('racha').textContent = `🔥 Racha: ${n} ${n === 1 ? 'día' : 'días'}`;
 }
 
+// ---------- Instalar como app (PC y Android) ----------
+function mostrarInstalar() { if (window.avisoInstalar) $('btn-instalar').hidden = false; }
+document.addEventListener('instalable', mostrarInstalar);
+$('btn-instalar').addEventListener('click', async () => {
+  const aviso = window.avisoInstalar;
+  if (!aviso) return;
+  aviso.prompt();
+  await aviso.userChoice;
+  window.avisoInstalar = null;
+  $('btn-instalar').hidden = true;
+});
+window.addEventListener('appinstalled', () => { $('btn-instalar').hidden = true; });
+
 // ---------- Arranque ----------
 $('btn-conectar').addEventListener('click', () => conectar());
 $('btn-reiniciar').addEventListener('click', () => cargarLeccion(perfil().leccion));
@@ -315,6 +328,7 @@ $('chk-ingles').addEventListener('change', (e) => {
 });
 window.addEventListener('resize', colocarNegras);
 
+mostrarInstalar();
 pintarAyuda();
 pintarPerfiles();
 construirTeclado();

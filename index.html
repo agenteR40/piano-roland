@@ -6,6 +6,7 @@
   <meta name="theme-color" content="#14161c">
   <title>Piano Roland — Aprende</title>
   <link rel="manifest" href="manifest.json">
+  <script>window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();window.avisoInstalar=e;document.dispatchEvent(new Event("instalable"));});</script>
   <link rel="icon" href="icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
   <link rel="stylesheet" href="style.css">
@@ -13,7 +14,7 @@
 <body>
   <header>
     <h1>🎹 Aprende piano</h1>
-    <div id="estado-midi" class="estado desconectado">Piano no conectado</div>
+    <div class="fila"><button id="btn-instalar" class="primario" hidden>📲 Instalar app</button><div id="estado-midi" class="estado desconectado">Piano no conectado</div></div>
   </header>
 
   <main>
